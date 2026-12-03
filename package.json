@@ -1,0 +1,31 @@
+{
+  "name": "bookmark-bridge",
+  "version": "0.1.0",
+  "description": "把 Linkwarden / Karakeep / linkding / Raindrop 的书签导出成浏览器通用的 Netscape HTML，并批量体检死链。零依赖。",
+  "bin": {
+    "bookmark-bridge": "src/cli.js"
+  },
+  "main": "src/importers.js",
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "keywords": [
+    "bookmarks",
+    "netscape",
+    "bookmark-export",
+    "linkwarden",
+    "karakeep",
+    "linkding",
+    "raindrop",
+    "dead-link-checker",
+    "link-checker"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ]
+}

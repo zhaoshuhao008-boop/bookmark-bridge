@@ -1,0 +1,15 @@
+{
+  "collections": [
+    {"id":1,"name":"技术","links":[
+      {"name":"GitHub","url":"https://github.com","description":"代码托管","createdAt":"2024-01-01T00:00:00Z","tags":[{"name":"dev"}]},
+      {"name":"Node.js","url":"https://nodejs.org","createdAt":"2024-02-01T00:00:00Z"},
+      {"name":"已关闭的服务","url":"https://httpbin.org/status/404","createdAt":"2023-01-01T00:00:00Z"}
+    ]},
+    {"id":2,"name":"阅读","links":[
+      {"name":"Hacker News","url":"https://news.ycombinator.com","createdAt":"2024-03-01T00:00:00Z"},
+      {"name":"阮一峰","url":"https://www.ruanyifeng.com/blog/","createdAt":"2024-03-02T00:00:00Z"},
+      {"name":"坏链接","url":"https://this-does-not-exist-xyz987.com","createdAt":"2022-01-01"}
+    ]}
+  ],
+  "links": []
+}
