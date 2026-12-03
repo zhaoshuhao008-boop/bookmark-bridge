@@ -173,24 +173,32 @@ if (CMD === 'check') {
   }).then((results) => {
     process.stdout.write('\n\n');
 
-    let out = results;
-    if (args['dead-only']) out = results.filter((r) => DEFINITELY_BAD.has(r.verdict));
+    const deadOnly = !!args['dead-only'];
+    const out = deadOnly ? results.filter((r) => DEFINITELY_BAD.has(r.verdict)) : results;
 
     const s = summarize(results);
-    console.log('结果：');
-    for (const [k, v] of Object.entries(s).sort((a, b) => b[1] - a[1])) {
-      const label = VERDICT_LABEL[k] || k;
-      const mark = DEFINITELY_BAD.has(k) ? '✖' : k === 'alive' || k === 'redirected' ? '✔' : '?';
-      console.log(`  ${mark} ${label.padEnd(22)} ${v}`);
+
+    if (deadOnly) {
+      // --dead-only 时屏幕上只留死链，别把正常链接也铺出来让人以为没生效
+      console.log(`确定失效：${out.length} 条（共检测 ${results.length} 条）`);
+    } else {
+      console.log('结果：');
+      for (const [k, v] of Object.entries(s).sort((a, b) => b[1] - a[1])) {
+        const label = VERDICT_LABEL[k] || k;
+        const mark = DEFINITELY_BAD.has(k) ? '✖' : k === 'alive' || k === 'redirected' ? '✔' : '?';
+        console.log(`  ${mark} ${label.padEnd(22)} ${v}`);
+      }
     }
 
-    const dead = results.filter((r) => DEFINITELY_BAD.has(r.verdict));
+    const dead = out;
     if (dead.length) {
-      console.log('\n确定失效的链接：');
+      console.log(deadOnly ? '\n失效链接：' : '\n确定失效的链接：');
       for (const d of dead.slice(0, 50)) {
         console.log('  ' + (d.title || '').slice(0, 40).padEnd(42) + d.url);
       }
       if (dead.length > 50) console.log(`  …还有 ${dead.length - 50} 条`);
+    } else if (deadOnly) {
+      console.log('\n没有发现失效链接 🎉');
     }
 
     const secs = ((Date.now() - started) / 1000).toFixed(1);

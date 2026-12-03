@@ -14,7 +14,7 @@ const {
   makeBookmark,
 } = require('../src/netscape');
 const { importAny } = require('../src/importers');
-const { classify } = require('../src/check');
+const { classify, DEFINITELY_BAD } = require('../src/check');
 
 let pass = 0;
 let fail = 0;
@@ -166,6 +166,16 @@ test('超时判为 timeout 而非 dead', () => {
 
 test('域名不存在单列', () => {
   assert.strictEqual(classify({ ok: false, status: 0, reason: 'dns-fail' }), 'dns-fail');
+});
+
+// 回归：--dead-only 曾经只过滤报告文件，屏幕上仍打印全部汇总，
+// 用户看到一堆正常链接会以为选项没生效。
+test('DEFINITELY_BAD 只含真正该删的', () => {
+  assert.ok(DEFINITELY_BAD.has('dead'));
+  assert.ok(DEFINITELY_BAD.has('dns-fail'));
+  assert.ok(!DEFINITELY_BAD.has('blocked'), 'blocked 不能被判死');
+  assert.ok(!DEFINITELY_BAD.has('timeout'), 'timeout 不能被判死');
+  assert.ok(!DEFINITELY_BAD.has('alive'));
 });
 
 console.log(`\n${pass} 通过，${fail} 失败\n`);

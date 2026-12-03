@@ -183,8 +183,11 @@ function classify(r) {
   return 'unknown';
 }
 
-/** 「确定是坏的」，可以放心删 */
-const DEFINITELY_BAD = new Set(['dead', 'invalid', 'unsupported']);
+/**
+ * 「确定是坏的」，可以放心删。
+ * dns-fail 也算：域名都解析不了，链接不可能还能打开。
+ */
+const DEFINITELY_BAD = new Set(['dead', 'dns-fail', 'invalid', 'unsupported']);
 /** 「需要人看」，机器判断不了 */
 const NEEDS_REVIEW = new Set([
   'blocked',
